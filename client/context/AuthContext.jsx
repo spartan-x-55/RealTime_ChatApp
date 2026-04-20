@@ -83,12 +83,13 @@ const login = async (state, credentials)=>{
                 userId: userData._id,
             }
         });
-        newSocket.connect();
-        setSocket(newSocket);
 
         newSocket.on("getOnlineUsers", (userIds)=>{
             setOnlineUsers(userIds);
         })
+
+        newSocket.connect();
+        setSocket(newSocket);
     }
 
     useEffect(()=>{
